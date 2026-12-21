@@ -21,17 +21,32 @@ pipeline {
       }
     }
 
-    stage('Build') {
-      agent { docker { image 'python:3.11-slim'; reuseNode true; args '-e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1' } }
-      steps {
-        sh '''
-          for s in frontend product-service order-service; do
-            pip install --user --no-cache-dir -r $s/requirements.txt
-            python -m py_compile $s/app.py
-          done
-        '''
+    
+      stage('Build') {
+          agent {
+              docker {
+                  image 'python:3.11-slim'
+                  reuseNode true
+                  args '-e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1'
+              }
+          }
+          steps {
+              sh '''
+                  set -e
+      
+                  for s in frontend product-service order-service; do
+                      echo "Building $s"
+      
+                      pip install --user --no-cache-dir -r "$s/requirements.txt"
+      
+                      python -m py_compile "$s/app.py"
+                  done
+      
+                  echo "All services compiled successfully."
+              '''
+          }
       }
-    }
+
 
     stage('Unit Tests') {
       agent { docker { image 'python:3.11-slim'; reuseNode true; args '-e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1' } }
