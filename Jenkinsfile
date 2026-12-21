@@ -180,10 +180,14 @@ pipeline {
 
                     mkdir -p reports
 
+                    echo "Starting application containers..."
+
                     docker compose up -d \
                         mysql product-service order-service frontend
 
-                    docker compose run --rm selenium-tests
+                    echo "Building and running Selenium tests..."
+
+                    docker compose run --build --rm selenium-tests
                 '''
             }
 
