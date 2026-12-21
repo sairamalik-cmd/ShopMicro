@@ -1,0 +1,6 @@
+reports/
+results/
+results-*.xml
+__pycache__/
+.pytest_cache/
+*.pyc
