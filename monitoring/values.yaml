@@ -1,0 +1,7 @@
+grafana:
+  adminPassword: admin123
+alertmanager: {enabled: false}
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    retention: 6h
