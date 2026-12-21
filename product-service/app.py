@@ -1,4 +1,3 @@
-
 import os
 import mysql.connector
 from flask import Flask, jsonify, request
@@ -39,7 +38,6 @@ def ensure_table():
     conn.commit()
     cur.close()
     conn.close()
-
     _ready = True
 
 
@@ -55,21 +53,14 @@ def list_products():
     conn = get_conn()
     cur = conn.cursor()
 
-    cur.execute(
-        "SELECT id, name, price FROM products ORDER BY id"
-    )
-
+    cur.execute("SELECT id, name, price FROM products ORDER BY id DESC")
     rows = cur.fetchall()
 
     cur.close()
     conn.close()
 
     return jsonify([
-        {
-            "id": row[0],
-            "name": row[1],
-            "price": float(row[2])
-        }
+        {"id": row[0], "name": row[1], "price": float(row[2])}
         for row in rows
     ])
 
@@ -85,36 +76,38 @@ def get_product(product_id):
         "SELECT id, name, price FROM products WHERE id = %s",
         (product_id,)
     )
-
     row = cur.fetchone()
 
     cur.close()
     conn.close()
 
     if row is None:
-        return jsonify(error="Product not found"), 404
+        return jsonify(error="product not found"), 404
 
-    return jsonify(
-        id=row[0],
-        name=row[1],
-        price=float(row[2])
-    )
+    return jsonify({
+        "id": row[0],
+        "name": row[1],
+        "price": float(row[2])
+    })
 
 
 @app.post("/products")
 def create_product():
-    ensure_table()
-
     data = request.get_json(silent=True) or {}
 
     name = data.get("name")
     price = data.get("price")
 
-    if not isinstance(name, str) or not name.strip():
-        return jsonify(error="Product name is required"), 400
+    if (
+        not isinstance(name, str)
+        or not name.strip()
+        or isinstance(price, bool)
+        or not isinstance(price, (int, float))
+        or price <= 0
+    ):
+        return jsonify(error="invalid input"), 400
 
-    if isinstance(price, bool) or not isinstance(price, (int, float)) or price <= 0:
-        return jsonify(error="Valid product price is required"), 400
+    ensure_table()
 
     conn = get_conn()
     cur = conn.cursor()
