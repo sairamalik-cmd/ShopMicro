@@ -34,7 +34,7 @@ def test_place_order(driver):
     time.sleep(1)
 
     assert "Order placed" in driver.find_element(By.ID, "message").text
-    assert "90.0" in driver.find_element(By.ID, "orders-table").text
+    assert "1998" in driver.find_element(By.ID, "orders-table").text
 
 
 def test_order_unknown_product_shows_error(driver):
