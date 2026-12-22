@@ -7,7 +7,7 @@ PrometheusMetrics(app)
 PRODUCT_URL = os.getenv("PRODUCT_URL", "http://product-service:5001")
 ORDER_URL = os.getenv("ORDER_URL", "http://order-service:5002")
 
-PAGE = """<!doctype html><html><head><title>ShopMicro</title></head><body>
+PAGE = """<!doctype html><html><head><title>ShopMicro</title><style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:30px auto;padding:0 16px;color:#1f2937}h1{color:#1f4e9e}table{border-collapse:collapse;width:100%;margin-bottom:16px}th,td{border:1px solid #d1d5db;padding:8px;text-align:left}th{background:#1f4e9e;color:#fff}input{padding:8px;margin-right:6px;border:1px solid #9ca3af;border-radius:4px}button{padding:8px 16px;background:#1f4e9e;color:#fff;border:0;border-radius:4px;cursor:pointer}p#message{font-weight:600;color:#047857}</style></head><body>
 <h1 id="title">ShopMicro</h1>
 <p id="message">{{ msg }}</p>
 <h2>Products</h2>
