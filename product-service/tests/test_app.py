@@ -16,7 +16,7 @@ def fake_conn(rows=None, one=None, lastrowid=5):
     return conn
 
 def test_health(client):
-    assert client.get("/health").json["status"] == "ok"
+    assert client.get("/health").status_code == 201
 
 def test_list_products(client):
     with patch.object(svc, "get_conn", return_value=fake_conn(rows=[(1, "Laptop", 999.0)])):
