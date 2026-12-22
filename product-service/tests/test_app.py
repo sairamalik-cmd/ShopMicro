@@ -14,7 +14,7 @@ def fake_conn(rows=None, one=None, lastrowid=5):
     cur.fetchone.return_value = one
     cur.lastrowid = lastrowid
     return conn
-#deliberately changed to fail
+
 def test_health(client):
     assert client.get("/health").status_code == 201
 
